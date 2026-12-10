@@ -12,10 +12,10 @@ For other platforms, see the [Hugo installation guide](https://gohugo.io/install
 
 ## Write a post
 
-1. Create the file. Its name becomes the URL (`/blogs/my-new-post/`):
+1. Create the file. Its name becomes the URL (`/posts/my-new-post/`):
 
    ```sh
-   hugo new content blogs/my-new-post.md
+   hugo new content posts/my-new-post.md
    ```
 
 2. Fill in the front matter:
@@ -38,7 +38,7 @@ For other platforms, see the [Hugo installation guide](https://gohugo.io/install
 **Images:** make the post a folder and put the images beside its `index.md`:
 
 ```sh
-hugo new content blogs/my-new-post/index.md
+hugo new content posts/my-new-post/index.md
 ```
 
 Then write `![Alt text](diagram.png)`.
@@ -57,7 +57,7 @@ Open <http://localhost:1313/>. The page reloads as you save, and `-D` includes d
 2. Commit and push:
 
    ```sh
-   git add content/blogs/my-new-post.md
+   git add content/posts/my-new-post.md
    git commit -m "Add my new post"
    git push origin main
    ```

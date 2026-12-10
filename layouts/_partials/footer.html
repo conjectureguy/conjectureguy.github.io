@@ -1,5 +1,5 @@
 <footer class="site-footer">
-  {{- with site.GetPage "/blogs" }}{{ with .OutputFormats.Get "RSS" }}
+  {{- with site.GetPage "/posts" }}{{ with .OutputFormats.Get "RSS" }}
   <p><a href="{{ .RelPermalink }}">RSS</a></p>
   {{- end }}{{ end }}
 </footer>
