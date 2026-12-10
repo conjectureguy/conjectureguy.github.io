@@ -1,8 +1,14 @@
 {{- if not .Page.Params.math -}}
   {{- errorf "Math markup found without math: true in front matter at %s" .Position -}}
 {{- end -}}
+{{- /* Inside a quote or callout, Hugo leaves the leading ">" on each line of the math. */ -}}
+{{- $math := .Inner -}}
+{{- $rest := after 1 (split $math "\n") -}}
+{{- $quoted := gt (len $rest) 0 -}}
+{{- range $rest }}{{ if not (findRE `^\s*>` .) }}{{ $quoted = false }}{{ end }}{{ end -}}
+{{- if $quoted }}{{ $math = replaceRE `\n(?:[ \t]*>)+` "\n" $math }}{{ end -}}
 {{- $opts := dict "displayMode" (eq .Type "block") "output" "mathml" -}}
-{{- with try (transform.ToMath .Inner $opts) -}}
+{{- with try (transform.ToMath $math $opts) -}}
   {{- with .Err -}}
     {{- errorf "Unable to render math at %s: %s" $.Position . -}}
   {{- else -}}

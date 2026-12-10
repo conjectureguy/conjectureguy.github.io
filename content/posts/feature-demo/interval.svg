@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" width="640" height="150" role="img" aria-label="Number line from 0 to 8 with the interval 2 to 6 highlighted">
+  <g stroke="#8c8c8c" stroke-width="1.5">
+    <path d="M40 75H600"/>
+    <path d="M40 68v14M110 68v14M180 68v14M250 68v14M320 68v14M390 68v14M460 68v14M530 68v14M600 68v14"/>
+  </g>
+  <path d="M180 75H460" stroke="#86e1b9" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="180" cy="75" r="7" fill="#86e1b9"/><circle cx="460" cy="75" r="7" fill="#86e1b9"/>
+  <g fill="#c8c8c8" font-family="ui-monospace, Menlo, monospace" font-size="15" text-anchor="middle">
+    <text x="40" y="110">0</text><text x="180" y="110">2</text><text x="320" y="110">4</text><text x="460" y="110">6</text><text x="600" y="110">8</text>
+    <text x="320" y="45" fill="#86e1b9">x is somewhere in [2, 6]</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+{{- $img := printf `<img src="%s" alt="%s">` (.Destination | safeURL) (.PlainText | htmlEscape) | safeHTML -}}
+{{- if and .IsBlock .Title -}}
+<figure>
+  {{ $img }}
+  <figcaption>{{ .Page.RenderString .Title }}</figcaption>
+</figure>
+{{- else -}}
+{{ $img }}
+{{- end -}}

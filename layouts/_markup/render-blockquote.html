@@ -1,0 +1,20 @@
+{{- if eq .Type "alert" -}}
+  {{- $label := .AlertType | title -}}
+  {{- $foldable := ne .AlertSign "" -}}
+  {{- $tag := cond $foldable "summary" "p" -}}
+  {{- $title := printf `<%s class="callout-title">%s%s</%s>` $tag $label (cond (ne .AlertTitle "") (printf ` <span>%s</span>` .AlertTitle) "") $tag | safeHTML -}}
+  {{- if $foldable }}
+<details class="callout callout-{{ .AlertType }}"{{ if eq .AlertSign "+" }} open{{ end }}>
+  {{ $title }}
+  <div class="callout-body">{{ .Text }}</div>
+</details>
+  {{- else }}
+<div class="callout callout-{{ .AlertType }}">
+  {{ $title }}
+  <div class="callout-body">{{ .Text }}</div>
+</div>
+  {{- end }}
+{{- else }}
+<blockquote>
+{{ .Text }}</blockquote>
+{{- end }}

@@ -386,8 +386,22 @@ summary:focus-visible {
   margin-top: 0;
 }
 
-.article-content li + li {
+.article-content li + li,
+.article-content li > :is(ul, ol) {
   margin-top: 0.28rem;
+}
+
+.article-content li > :is(ul, ol) {
+  margin-bottom: 0;
+}
+
+.article-content li:has(> input[type="checkbox"]) {
+  list-style: none;
+}
+
+.article-content li > input[type="checkbox"] {
+  margin: 0 0.5rem 0 -1.35rem;
+  accent-color: var(--accent);
 }
 
 blockquote {
@@ -401,6 +415,57 @@ blockquote > :last-child {
   margin-bottom: 0;
 }
 
+.callout {
+  margin: 1.75rem 0;
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--rule);
+}
+
+.callout-title {
+  margin: 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+
+.callout-title span {
+  margin-left: 0.5rem;
+  color: var(--heading);
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.callout-warning .callout-title,
+.callout-caution .callout-title {
+  color: #e6c07b;
+}
+
+summary.callout-title {
+  width: fit-content;
+  cursor: pointer;
+}
+
+.callout-body {
+  display: flow-root;
+  margin-top: 0.35rem;
+}
+
+.callout-body > :last-child {
+  margin-bottom: 0;
+}
+
+/* Proofs close with a small square. */
+.callout-proof .callout-body > p:last-child::after,
+.callout-proof .callout-body:not(:has(> p:last-child))::after {
+  content: "";
+  float: right;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin: 0.55rem 0 0 1rem;
+  border: 1px solid var(--muted);
+}
+
 hr {
   margin: 2.5rem 0;
   border: 0;
@@ -412,6 +477,22 @@ img {
   max-width: 100%;
   height: auto;
   margin: 1.75rem auto;
+}
+
+figure {
+  margin: 1.75rem 0;
+}
+
+figure img {
+  margin: 0 auto;
+}
+
+figcaption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 table {
@@ -601,6 +682,7 @@ pre {
 
 .footnotes {
   margin-top: 3rem;
+  padding-top: 1.25rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
   font-size: 0.9rem;

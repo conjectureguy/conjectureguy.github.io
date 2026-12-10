@@ -35,13 +35,25 @@ For other platforms, see the [Hugo installation guide](https://gohugo.io/install
 
 **Math:** set `math: true`, then use `\(x^2\)` inline and `$$ ... $$` for display equations. Single dollar signs are not delimiters. Math without `math: true` fails the build.
 
+**Callouts:** start a quote with a label, and optionally a name. Any label works, such as `NOTE`, `WARNING`, `DEFINITION`, `THEOREM`, `LEMMA`, or `PROOF`. Add `-` after the brackets to fold it:
+
+```md
+> [!THEOREM] Name of the theorem
+> Statement.
+
+> [!PROOF]-
+> Argument.
+```
+
+The draft in `content/posts/feature-demo/` shows every feature; preview it at `/posts/feature-demo/`.
+
 **Images:** make the post a folder and put the images beside its `index.md`:
 
 ```sh
 hugo new content posts/my-new-post/index.md
 ```
 
-Then write `![Alt text](diagram.png)`.
+Then write `![Alt text](diagram.png "Optional caption")`. Captions can contain Markdown and math.
 
 ## Preview locally
 
