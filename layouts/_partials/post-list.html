@@ -1,13 +1,13 @@
-{{- $pages := .ByDate.Reverse -}}
-{{- if $pages }}
+{{- range .GroupByDate "2006" }}
+<h2 class="post-year">{{ .Key }}</h2>
 <ol class="post-list">
-  {{- range $pages }}
+  {{- range .Pages }}
   <li>
-    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan 2006" }}</time>
     <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02 Jan" }}</time>
   </li>
   {{- end }}
 </ol>
 {{- else }}
-<p>No posts yet.</p>
+<p class="empty">No posts yet.</p>
 {{- end }}

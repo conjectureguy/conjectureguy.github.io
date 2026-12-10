@@ -1,4 +1,3 @@
 ---
-title: 'Blogs'
-description: 'Programming, systems, mathematics and more'
+title: 'Posts'
 ---

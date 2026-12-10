@@ -1,13 +1,50 @@
 {{ define "main" }}
+  {{- $isPost := eq .Section "blogs" }}
   <article class="article">
     <header class="article-header">
       <h1>{{ .Title }}</h1>
-      {{- if eq .Section "blogs" }}
-      <p class="article-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+      {{- if $isPost }}
+      <div class="article-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+        {{- with .GetTerms "tags" }}
+        <ul class="tags" aria-label="Tags">
+          {{- range . }}
+          <li><a href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a></li>
+          {{- end }}
+        </ul>
+        {{- end }}
+      </div>
       {{- end }}
     </header>
+    {{- if and $isPost (ge (len (findRE `<li>` .TableOfContents)) 3) }}
+    {{- /* Shown beside the post on wide screens, collapsible above it otherwise. */}}
+    {{- $toc := replace .TableOfContents `id="TableOfContents"` `aria-label="Contents"` | safeHTML }}
+    <aside class="toc toc-side">
+      <div class="toc-sticky">
+        <p class="toc-title">Contents</p>
+        {{ $toc }}
+      </div>
+    </aside>
+    <details class="toc toc-inline">
+      <summary>Contents</summary>
+      {{ $toc }}
+    </details>
+    {{- with resources.Get "js/toc.js" | minify | fingerprint }}
+    <script type="module" src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+    {{- end }}
+    {{- end }}
     <div class="article-content">
       {{ .Content }}
     </div>
   </article>
+  {{- if and $isPost (or .PrevInSection .NextInSection) }}
+  <nav class="post-nav" aria-label="More posts">
+    {{- with .PrevInSection }}
+    <a href="{{ .RelPermalink }}" rel="prev"><span>← Previous</span>{{ .LinkTitle }}</a>
+    {{- end }}
+    {{- with .NextInSection }}
+    <a class="post-nav-next" href="{{ .RelPermalink }}" rel="next"><span>Next →</span>{{ .LinkTitle }}</a>
+    {{- end }}
+  </nav>
+  {{- end }}
 {{ end }}

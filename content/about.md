@@ -1,10 +1,12 @@
 ---
 title: 'About'
-description: 'About the author and this website.'
+description: 'About Rahul R K, and how to get in touch.'
 ---
 
 Hi, I’m Rahul R K.
 
-I write about programming, systems, mathematics, and other things I find interesting.
+I’m interested in math, programming, and systems.
+
+You can get in touch here:
 
 {{< social-links >}}

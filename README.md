@@ -1,54 +1,80 @@
-# Minimal Hugo blog
+# cg.log()
 
-A small, text-first Hugo site with a blog, an About page, RSS, syntax highlighting, build-time math rendering, and automatic GitHub Pages deployment.
+Source for [conjectureguy.github.io](https://conjectureguy.github.io/), a small, text-first blog built with [Hugo](https://gohugo.io/). It has no theme, and pushing to `main` deploys it to GitHub Pages.
 
-## Install Hugo
-
-Install a recent Hugo release (v0.146.0 or newer). On macOS:
+## Setup
 
 ```sh
 brew install hugo
 ```
 
-For Linux, Windows, and other installation methods, see the [Hugo installation guide](https://gohugo.io/installation/).
+For other platforms, see the [Hugo installation guide](https://gohugo.io/installation/). Deployments use the version pinned as `HUGO_VERSION` in `.github/workflows/hugo.yaml`.
 
-## Work locally
+## Write a post
 
-Start the development server:
+1. Create the file. Its name becomes the URL (`/blogs/my-new-post/`):
+
+   ```sh
+   hugo new content blogs/my-new-post.md
+   ```
+
+2. Fill in the front matter:
+
+   | Field | Meaning |
+   | --- | --- |
+   | `title` | Post heading and page title |
+   | `date` | Controls ordering. Future-dated posts are not published |
+   | `draft` | `true` keeps the post off the live site |
+   | `description` | One-sentence summary for search engines and link previews |
+   | `tags` | Topics, such as `["algorithms", "math"]`. Each one gets a page under `/tags/` |
+   | `math` | Must be `true` if the post contains math |
+
+3. Write the body in Markdown. Start headings at `##`, since the title is already the `<h1>`. Posts with three or more `##` headings get a table of contents: beside the post on wide screens, collapsible above it on narrow ones.
+
+**Code:** name the language after the opening fence (for example, ` ```cpp `) to get syntax highlighting.
+
+**Math:** set `math: true`, then use `\(x^2\)` inline and `$$ ... $$` for display equations. Single dollar signs are not delimiters. Math without `math: true` fails the build.
+
+**Images:** make the post a folder and put the images beside its `index.md`:
+
+```sh
+hugo new content blogs/my-new-post/index.md
+```
+
+Then write `![Alt text](diagram.png)`.
+
+## Preview locally
 
 ```sh
 hugo server -D
 ```
 
-Then open `http://localhost:1313/`.
+Open <http://localhost:1313/>. The page reloads as you save, and `-D` includes drafts. Run `hugo server` without it to see only what would be published. Stop the server with Ctrl+C.
 
-Create a post:
+## Publish
 
-```sh
-hugo new content blogs/my-new-post.md
-```
+1. Set `draft: false` in the post.
+2. Commit and push:
 
-Edit the generated file in `content/blogs/`, set `draft: false` when it is ready, and write the post in Markdown.
+   ```sh
+   git add content/blogs/my-new-post.md
+   git commit -m "Add my new post"
+   git push origin main
+   ```
 
-## Customize the site
+3. Follow the deployment in the repository's **Actions** tab.
 
-- Edit `content/about.md` to change the About page.
-- Change `title` and `[params.author]` in `hugo.toml` to change the site name and social links.
-- Set `baseURL` in `hugo.toml` to the production URL. The GitHub Actions workflow overrides it automatically with the configured Pages URL.
-- Add `math: true` to a post's front matter to enable `\(inline\)` and `$$display$$` mathematics. Hugo renders it to MathML at build time; no client-side JavaScript is used.
+To unpublish a post, delete it or set `draft: true`, then commit and push.
 
-## Build for production
+## Where things live
 
-```sh
-hugo --gc --minify
-```
+- `content/about.md`: the About page
+- `hugo.toml`: site title, description, social links, navigation menu, and analytics ID
+- `layouts/`: HTML templates
+- `assets/js/copy-code.js`: the Copy button on code blocks
+- `assets/js/toc.js`: highlights the current section in the side table of contents
+- `assets/css/main.css`: styles, with all colours and fonts set at the top
+- `static/fonts/`: Geist and Geist Mono, self-hosted under the SIL Open Font License
+- `archetypes/default.md`: front matter for new posts
 
-The generated site is written to `public/`.
-
-## Deploy to GitHub Pages
-
-1. Push the repository to GitHub on the `main` branch.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-3. Push a commit or run the workflow manually from the Actions tab.
-
-`.github/workflows/hugo.yaml` builds with Hugo 0.166.0, uploads `public/` as a Pages artifact, and deploys it using GitHub's current Pages actions.
+GitHub Pages must have **Settings → Pages → Source** set to **GitHub Actions**.

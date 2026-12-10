@@ -1,0 +1,15 @@
+{{ define "main" }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Data.Terms.Alphabetical }}
+  <ul class="post-list">
+    {{- range . }}
+    <li>
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a>
+      <span class="tag-count">{{ .Count }} {{ if eq .Count 1 }}post{{ else }}posts{{ end }}</span>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="empty">No tags yet.</p>
+  {{- end }}
+{{ end }}

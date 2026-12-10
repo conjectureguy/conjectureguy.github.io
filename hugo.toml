@@ -1,11 +1,14 @@
 baseURL = 'https://conjectureguy.github.io/'
 locale = 'en-US'
-title = 'cg notes'
+title = 'cg.log()'
 enableRobotsTXT = true
-disableKinds = ['taxonomy', 'term']
+capitalizeListTitles = false
+
+[taxonomies]
+  tag = 'tags'
 
 [params]
-  description = 'Notes on programming, systems, machine learning, and mathematics.'
+  description = 'Notes on math, programming, and systems.'
 
   [params.analytics]
     google_analytics_id = 'G-L1RGLG0TL2'
@@ -13,26 +16,29 @@ disableKinds = ['taxonomy', 'term']
   [params.author]
     github = 'https://github.com/conjectureguy'
     codeforces = 'https://codeforces.com/profile/conjectureguy'
-    email = 'mailto:katarki.rahul@gmail.com'
+    email = 'katarki.rahul@gmail.com'
     linkedin = 'https://www.linkedin.com/in/rahulrkatarki/'
 
 [[menus.main]]
-  name = 'Home'
+  name = 'Posts'
   pageRef = '/'
   weight = 10
 
 [[menus.main]]
-  name = 'About'
-  pageRef = '/about'
+  name = 'Tags'
+  pageRef = '/tags'
   weight = 20
 
-[outputs]
-  home = ['HTML', 'RSS']
-  section = ['HTML', 'RSS']
+[[menus.main]]
+  name = 'About'
+  pageRef = '/about'
+  weight = 30
 
-[caches]
-  [caches.images]
-    dir = ':cacheDir/images'
+[outputs]
+  home = ['HTML']
+  section = ['HTML', 'RSS']
+  taxonomy = ['HTML']
+  term = ['HTML']
 
 [markup]
   [markup.goldmark]
@@ -43,13 +49,12 @@ disableKinds = ['taxonomy', 'term']
           block = [['\[', '\]'], ['$$', '$$']]
           inline = [['\(', '\)']]
 
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 2
+
   [markup.highlight]
-    codeFences = true
-    guessSyntax = false
-    lineNos = false
     noClasses = false
-    style = 'github'
-    tabWidth = 4
 
 [module]
   [module.hugoVersion]
