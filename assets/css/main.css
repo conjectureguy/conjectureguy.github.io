@@ -692,6 +692,12 @@ pre {
   display: none;
 }
 
+.avatar {
+  float: right;
+  width: clamp(96px, 24vw, 144px);
+  margin: 0 0 1rem 1.5rem;
+}
+
 .social-links {
   margin-top: 2rem;
 }
