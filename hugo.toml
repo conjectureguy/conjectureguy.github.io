@@ -13,7 +13,7 @@ capitalizeListTitles = false
   [params.analytics]
     google_analytics_id = 'G-L1RGLG0TL2'
 
-  [params.author]
+  [params.social]
     github = 'https://github.com/conjectureguy'
     codeforces = 'https://codeforces.com/profile/conjectureguy'
     email = 'katarki.rahul@gmail.com'

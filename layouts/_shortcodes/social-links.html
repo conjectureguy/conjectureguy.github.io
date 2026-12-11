@@ -1,9 +1,9 @@
-{{- $author := site.Params.author -}}
+{{- $social := site.Params.social -}}
 {{- $links := slice -}}
-{{- with $author.github }}{{ $links = $links | append (dict "name" "GitHub" "url" .) }}{{ end -}}
-{{- with $author.codeforces }}{{ $links = $links | append (dict "name" "Codeforces" "url" .) }}{{ end -}}
-{{- with $author.linkedin }}{{ $links = $links | append (dict "name" "LinkedIn" "url" .) }}{{ end -}}
-{{- with $author.email }}{{ $links = $links | append (dict "name" "Email" "url" (printf "mailto:%s" .)) }}{{ end -}}
+{{- with $social.github }}{{ $links = $links | append (dict "name" "GitHub" "url" .) }}{{ end -}}
+{{- with $social.codeforces }}{{ $links = $links | append (dict "name" "Codeforces" "url" .) }}{{ end -}}
+{{- with $social.linkedin }}{{ $links = $links | append (dict "name" "LinkedIn" "url" .) }}{{ end -}}
+{{- with $social.email }}{{ $links = $links | append (dict "name" "Email" "url" (printf "mailto:%s" .)) }}{{ end -}}
 <p class="social-links">
   {{- range $i, $link := $links }}
   {{- if $i }} <span aria-hidden="true">·</span> {{ end }}<a href="{{ $link.url }}">{{ $link.name }}</a>
