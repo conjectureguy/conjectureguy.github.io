@@ -16,7 +16,7 @@
       </div>
       {{- end }}
     </header>
-    {{- if and $isPost (ge (len (findRE `<li>` .TableOfContents)) 3) }}
+    {{- if and $isPost (ge (len (findRE `<h2[ >]` .Content)) 3) }}
     {{- /* Shown beside the post on wide screens, collapsible above it otherwise. */}}
     {{- $toc := replace .TableOfContents `id="TableOfContents"` `aria-label="Contents"` | safeHTML }}
     <aside class="toc toc-side">

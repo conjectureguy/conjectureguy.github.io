@@ -53,7 +53,7 @@ capitalizeListTitles = false
 
   [markup.tableOfContents]
     startLevel = 2
-    endLevel = 2
+    endLevel = 3
 
   [markup.highlight]
     noClasses = false

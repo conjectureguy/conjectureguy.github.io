@@ -303,6 +303,10 @@ summary:focus-visible {
   .toc-side li {
     padding: 0.25rem 0;
   }
+
+  .toc-side li li {
+    padding: 0.15rem 0;
+  }
 }
 
 .toc summary:hover {
@@ -318,6 +322,14 @@ summary:focus-visible {
 
 .toc li {
   padding: 0.12rem 0;
+}
+
+/* Subsections (###) sit under their section, a little smaller. */
+.toc ul ul {
+  margin: 0.15rem 0 0.1rem;
+  padding-left: 0.85rem;
+  border-left: 0;
+  font-size: 0.94em;
 }
 
 .toc a {

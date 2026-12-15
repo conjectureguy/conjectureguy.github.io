@@ -1,9 +1,9 @@
 ---
 title: "Feature Demo"
-date: 2026-12-11T01:37:56+05:30
+date: 2026-12-09T01:37:56+05:30
 draft: true
 description: "Everything a post on this site can do, with source to copy from."
-tags: ["demo", "reference"]
+tags: []
 math: true
 ---
 
@@ -21,7 +21,7 @@ Start at `##`, because the title is already the top heading. Hover over a headin
 
 ### A smaller heading
 
-Use `###` inside a section. Only `##` headings appear in the table of contents, which shows up once a post has three of them.
+Use `###` inside a section. `##` and `###` headings appear in the table of contents, which shows up once a post has three `##` headings.
 
 ## Lists
 
