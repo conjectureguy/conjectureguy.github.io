@@ -1,7 +1,7 @@
 ---
 title: "Abstract Interpretation, Explained by the eBPF Verifier"
 date: 2026-12-12T01:35:42+05:30
-draft: true
+draft: false
 description: ""
 tags: ["fpl", "ebpf"]
 math: true
@@ -190,32 +190,27 @@ $$
 
 For mathematical integers, that's correct and optimal. But registers aren't mathematical integers. A `u32` wraps around when it overflows: \(2^{32} - 1\) plus 1 is 0. Is the formula still right?
 
-To keep the numbers small, let's use 8-bit values, which wrap around at 256 (so 255 + 1 = 0). There are three cases:
+Not quite. Here's a sound and optimal version of interval addition for `u32`:
 
-1. **Nothing overflows.** The formula works as it is.
-2. **Both ends overflow.** Take \(x \in [250, 255]\) and \(y = 10\). The real sums are 260 to 265, which wrap around to 4 to 9. Applying the formula and wrapping both ends gives \([4, 9]\). Still exact!
-3. **Only the upper end overflows.** Take \(x \in [200, 250]\) and \(y = 10\). The real sums are 210 to 260, which become 210 to 255, and 0 to 4. The formula would give \([210, 4]\), which isn't even a valid interval. The results sit at both ends of the range with a gap in the middle, and the only interval covering both pieces is the whole range, \([0, 255]\).
+```c
+struct interval { u32 lo, hi; };
 
-![Interval addition with 8-bit wrap-around](interval-overflow.svg "When both ends wrap, the result is still one interval. When only the upper end wraps, the results split into two pieces, and the best interval is everything.")
+struct interval interval_add(struct interval x, struct interval y)
+{
+    u32 lo = x.lo + y.lo;           // wraps around on overflow
+    u32 hi = x.hi + y.hi;
+    bool lo_overflows = lo < x.lo;  // the sum wrapped around
+    bool hi_overflows = hi < x.hi;
 
-(The lower end can't overflow on its own: if \(a + c\) overflows, then \(b + d \ge a + c\) overflows too.)
-
-A tempting fix is to give up and return the full range whenever *anything* overflows. That's sound, but it throws away case 2 for no reason. The sound *and* optimal version only gives up in case 3:
-
-```python
-# pseudocode
-def interval_add([a, b], [c, d]):
-    lower_overflows = a + c > MAX    # MAX = 2^32 - 1 for u32
-    upper_overflows = b + d > MAX
-    if upper_overflows and not lower_overflows:
-        return [0, MAX]              # results split across both ends
-    else:
-        return [(a + c) % 2^32, (b + d) % 2^32]
+    if (hi_overflows && !lo_overflows)
+        return (struct interval){ 0, U32_MAX };
+    return (struct interval){ lo, hi };
+}
 ```
 
-If something as simple as addition has a subtle case like this, you can imagine how tricky multiplication, shifts and the rest get.
+You may try to figure out why this works by checking few cases.
 
-Intervals are great for bounds checks, but they're blind to individual bits. Suppose `x` is always one of \(\{8, 10, 12, 14\}\). The best interval is \([8, 14]\), which also lets in 9, 11 and 13. The interval simply can't say "`x` is even". And the verifier often cares about exactly this kind of fact, for example after `x & 0xF0`, or when checking that a pointer is properly aligned.
+Intervals are great when the operations we perform are arithmetic but fall apart when we perform any bitwise operations (which are pretty common). Suppose `x` is always one of \(\{8, 10, 12, 14\}\). The best interval is \([8, 14]\), which also lets in 9, 11 and 13. The interval simply can't say "`x` is even". And the verifier often cares about exactly this kind of fact, for example after `x & 0xF0`, or when checking that a pointer is properly aligned.
 
 That's why the verifier keeps a second domain alongside intervals.
 
