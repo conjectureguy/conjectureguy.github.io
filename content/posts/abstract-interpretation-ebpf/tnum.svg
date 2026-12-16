@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="230" viewBox="0 0 680 230" role="img" aria-label="The tnum 1μμ0. Bit 3 is known to be 1, bits 2 and 1 are unknown, bit 0 is known to be 0. In the kernel it is stored as value 1000 and mask 0110. It stands for the four numbers 1000, 1010, 1100 and 1110, which are 8, 10, 12 and 14.">
+  <defs>
+    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#8c8c8c"/></marker>
+  </defs>
+  <style>
+    .t{font:13px ui-monospace,Menlo,monospace;fill:#c8c8c8}
+    .s{font:11.5px ui-monospace,Menlo,monospace;fill:#8c8c8c}
+    .h{font:600 13px ui-monospace,Menlo,monospace;fill:#ffffff}
+    .ax{stroke:#8c8c8c;stroke-width:1.5;fill:none}
+  </style>
+  <g class="s" text-anchor="middle"><text x="150" y="30">bit 3</text><text x="205" y="30">bit 2</text><text x="260" y="30">bit 1</text><text x="315" y="30">bit 0</text></g>
+  <rect x="126" y="40" width="48" height="48" rx="6" fill="#86e1b9" fill-opacity="0.15" stroke="#86e1b9"/>
+  <rect x="181" y="40" width="48" height="48" rx="6" fill="#e0b46c" fill-opacity="0.12" stroke="#e0b46c" stroke-dasharray="4 3"/>
+  <rect x="236" y="40" width="48" height="48" rx="6" fill="#e0b46c" fill-opacity="0.12" stroke="#e0b46c" stroke-dasharray="4 3"/>
+  <rect x="291" y="40" width="48" height="48" rx="6" fill="#86e1b9" fill-opacity="0.15" stroke="#86e1b9"/>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="22" text-anchor="middle"><text x="150" y="72" fill="#ffffff">1</text><text x="205" y="72" fill="#e0b46c">μ</text><text x="260" y="72" fill="#e0b46c">μ</text><text x="315" y="72" fill="#ffffff">0</text></g>
+
+  <text class="t" x="20" y="140">value</text>
+  <text class="t" x="20" y="172">mask</text>
+  <g class="t" text-anchor="middle"><text x="150" y="140">1</text><text x="205" y="140">0</text><text x="260" y="140">0</text><text x="315" y="140">0</text>
+  <text x="150" y="172">0</text><text x="205" y="172" fill="#e0b46c">1</text><text x="260" y="172" fill="#e0b46c">1</text><text x="315" y="172">0</text></g>
+  <text class="s" x="20" y="208">mask bit 1 = unknown; value holds the known bits</text>
+
+  <path d="M370 64H430" stroke="#8c8c8c" stroke-width="1.5" marker-end="url(#a)"/>
+  <text class="t" x="400" y="54" text-anchor="middle">γ</text>
+  <g class="t"><text x="450" y="52">1<tspan fill="#e0b46c">00</tspan>0 = 8</text><text x="450" y="80">1<tspan fill="#e0b46c">01</tspan>0 = 10</text><text x="450" y="108">1<tspan fill="#e0b46c">10</tspan>0 = 12</text><text x="450" y="136">1<tspan fill="#e0b46c">11</tspan>0 = 14</text></g>
+  <text class="s" x="450" y="164">exactly {8, 10, 12, 14}</text>
+</svg>

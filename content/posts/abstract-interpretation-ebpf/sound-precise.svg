@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="700" height="300" viewBox="0 0 700 300" role="img" aria-label="Three abstractions of x, whose real values lie between 40 and 90, compared with the bounds of a 100-element array. The interval [40, 90] is sound and precise and fits inside the array. The interval [-10, 200] is sound but too coarse and spills outside the array, so a safe program is rejected. The interval [50, 80] is unsound because it misses real values.">
+  <style>
+    .t{font:13px ui-monospace,Menlo,monospace;fill:#c8c8c8}
+    .s{font:11.5px ui-monospace,Menlo,monospace;fill:#8c8c8c}
+    .h{font:600 13px ui-monospace,Menlo,monospace;fill:#ffffff}
+    .ax{stroke:#8c8c8c;stroke-width:1.5;fill:none}
+  </style>
+  <!-- array bounds: x = 240 + 2v -->
+  <rect x="240" y="38" width="198" height="222" fill="#86e1b9" fill-opacity="0.07" stroke="#86e1b9" stroke-opacity="0.5" stroke-dasharray="5 4"/>
+  <text class="s" x="339" y="30" text-anchor="middle" style="fill:#86e1b9">arr bounds: 0 to 99</text>
+
+  <!-- real values -->
+  <text class="h" x="20" y="72">real values of x</text>
+  <path d="M320 68H420" stroke="#a5c8f0" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- sound & precise -->
+  <text class="h" x="20" y="122">[40, 90]</text>
+  <text class="s" x="20" y="139">sound, precise: accept</text>
+  <path d="M320 126H420" stroke="#86e1b9" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- too coarse -->
+  <text class="h" x="20" y="172">[-10, 200]</text>
+  <text class="s" x="20" y="189">sound, too coarse:</text>
+  <text class="s" x="20" y="204">safe program rejected</text>
+  <path d="M220 178H640" stroke="#e0b46c" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- unsound -->
+  <text class="h" x="20" y="230">[50, 80]</text>
+  <text class="s" x="20" y="247">unsound: misses values</text>
+  <path d="M320 236H340M400 236H420" stroke="#e58a8a" stroke-width="2" stroke-dasharray="3 3"/>
+  <path d="M340 236H400" stroke="#e58a8a" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- axis -->
+  <path class="ax" d="M210 275H650"/>
+  <path class="ax" d="M240 270v10M320 270v10M420 270v10M640 270v10"/>
+  <g class="s" text-anchor="middle"><text x="240" y="294">0</text><text x="320" y="294">40</text><text x="420" y="294">90</text><text x="640" y="294">200</text></g>
+</svg>

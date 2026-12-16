@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="340" viewBox="0 0 760 340" role="img" aria-labelledby="title desc">
+  <title id="title">eBPF architecture: user space and kernel space</title>
+  <desc id="desc">In user space, an eBPF C program is compiled to bytecode and handled by a loader. The loader submits it to the kernel through the BPF system call. The verifier checks it; accepted programs can be attached to a kernel hook. The running program can exchange data with a user-space application through eBPF maps.</desc>
+  <defs>
+    <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7Z" fill="#64748b"/></marker>
+    <marker id="arrBlue" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7Z" fill="#3975b9"/></marker>
+    <marker id="arrRed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7Z" fill="#c05b5b"/></marker>
+    <style>
+      .zone{fill:none;stroke-width:1.4;stroke-dasharray:5 4}
+      .zlabel{font:700 11px Inter,ui-sans-serif,system-ui,sans-serif;letter-spacing:1px}
+      .node{stroke-width:1.15;rx:8}
+      .head{font:600 11.5px Inter,ui-sans-serif,system-ui,sans-serif;fill:#172033;text-anchor:middle}
+      .sub{font:10px Inter,ui-sans-serif,system-ui,sans-serif;fill:#536176;text-anchor:middle}
+      .note{font:9.5px Inter,ui-sans-serif,system-ui,sans-serif;fill:#536176}
+      .line{fill:none;stroke:#64748b;stroke-width:1.45;marker-end:url(#arr)}
+      .blue{fill:none;stroke:#3975b9;stroke-width:1.45;marker-end:url(#arrBlue)}
+      .red{fill:none;stroke:#c05b5b;stroke-width:1.35;marker-end:url(#arrRed)}
+    </style>
+  </defs>
+
+  <!-- No page-sized background: canvas remains transparent. -->
+  <rect class="zone" x="12" y="12" width="736" height="104" rx="11" stroke="#75a5d8"/>
+  <text class="zlabel" x="27" y="30" fill="#3975b9">USER SPACE</text>
+
+  <rect class="node" x="28" y="48" width="140" height="48" fill="#edf5ff" stroke="#8ab2df"/>
+  <text class="head" x="98" y="67">eBPF source</text><text class="sub" x="98" y="82">C program</text>
+  <path class="line" d="M168 72 H204"/>
+  <rect class="node" x="205" y="48" width="140" height="48" fill="#edf5ff" stroke="#8ab2df"/>
+  <text class="head" x="275" y="67">Compiler</text><text class="sub" x="275" y="82">Clang / LLVM</text>
+  <path class="line" d="M345 72 H381"/>
+  <rect class="node" x="382" y="48" width="140" height="48" fill="#edf5ff" stroke="#8ab2df"/>
+  <text class="head" x="452" y="67">Loader</text><text class="sub" x="452" y="82">e.g. libbpf</text>
+  <rect class="node" x="583" y="48" width="145" height="48" fill="#f7f9fc" stroke="#b9c4d3"/>
+  <text class="head" x="655.5" y="67">User-space app</text><text class="sub" x="655.5" y="82">reads results</text>
+
+  <rect class="zone" x="12" y="132" width="736" height="196" rx="11" stroke="#79b58a"/>
+  <text class="zlabel" x="27" y="150" fill="#34804a">KERNEL SPACE</text>
+
+  <!-- Loader to verifier: loading invokes the BPF system call. -->
+  <path class="blue" d="M452 96 V173 H130 V188"/>
+  <text class="note" x="291" y="166" text-anchor="middle">load via bpf() system call</text>
+
+  <rect class="node" x="55" y="189" width="150" height="52" fill="#eff9f1" stroke="#8abf98"/>
+  <text class="head" x="130" y="209">eBPF verifier</text><text class="sub" x="130" y="224">checks program</text>
+  <path class="line" d="M205 215 H276"/>
+  <text class="note" x="240" y="202" text-anchor="middle">accept</text>
+  <rect class="node" x="277" y="189" width="150" height="52" fill="#eff9f1" stroke="#8abf98"/>
+  <text class="head" x="352" y="209">Loaded program</text><text class="sub" x="352" y="224">verified bytecode</text>
+  <path class="line" d="M427 215 H498"/>
+  <text class="note" x="462" y="202" text-anchor="middle">attach</text>
+  <rect class="node" x="499" y="189" width="150" height="52" fill="#eff9f1" stroke="#8abf98"/>
+  <text class="head" x="574" y="209">Kernel hook</text><text class="sub" x="574" y="224">event triggers program</text>
+
+  <!-- Rejection branch -->
+  <path class="red" d="M130 241 V278"/>
+  <rect class="node" x="55" y="279" width="150" height="32" fill="#fff4f2" stroke="#dfa09a"/>
+  <text class="sub" x="130" y="299" fill="#9a3e38">Rejected</text>
+
+  <!-- Map communication -->
+  <path class="line" d="M574 241 V264"/>
+  <rect class="node" x="499" y="265" width="150" height="46" fill="#f1f6ff" stroke="#91acd6"/>
+  <text class="head" x="574" y="284">eBPF maps</text><text class="sub" x="574" y="298">shared data</text>
+  <path class="blue" d="M649 288 H735 V72 H729"/>
+</svg>
