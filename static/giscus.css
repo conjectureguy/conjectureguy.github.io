@@ -66,7 +66,7 @@ main {
 
 /* Everything in giscus is sized in rem, so this shrinks the whole box. */
 html {
-  font-size: 13px;
+  font-size: 14.5px;
 }
 
 main code,
