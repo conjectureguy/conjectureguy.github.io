@@ -704,6 +704,15 @@ pre {
   display: none;
 }
 
+.article-credit {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
 .avatar {
   float: right;
   width: clamp(96px, 24vw, 144px);

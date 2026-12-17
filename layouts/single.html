@@ -36,6 +36,11 @@
     <div class="article-content">
       {{ .Content }}
     </div>
+    {{- with .Params.credit }}
+    <footer class="article-credit">
+      <p>{{ . | $.Page.RenderString }}</p>
+    </footer>
+    {{- end }}
   </article>
   {{- if and $isPost (or .PrevInSection .NextInSection) }}
   <nav class="post-nav" aria-label="More posts">
