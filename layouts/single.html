@@ -52,4 +52,5 @@
     {{- end }}
   </nav>
   {{- end }}
+  {{- if $isPost }}{{ partial "comments.html" . }}{{ end }}
 {{ end }}

@@ -1,0 +1,117 @@
+/* Theme for the giscus comments box, matching main.css. giscus loads it into its own frame. */
+@import url("https://giscus.app/themes/transparent_dark.css");
+
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/geist-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("fonts/geist-mono-normal.woff2") format("woff2");
+}
+
+main {
+  --color-fg-default: #c8c8c8;
+  --color-fg-muted: #8c8c8c;
+  --color-fg-subtle: #5f6a65;
+  --color-canvas-default: transparent;
+  --color-canvas-subtle: transparent;
+  --color-canvas-inset: #131a17;
+  --color-canvas-overlay: #131a17;
+  --color-border-default: #232c28;
+  --color-border-muted: #1a221f;
+  --color-neutral-muted: #86e1b90d;
+  --color-neutral-subtle: #86e1b914;
+  --color-accent-fg: #86e1b9;
+  --color-accent-emphasis: #86e1b9;
+  --color-accent-muted: #86e1b966;
+  --color-accent-subtle: #86e1b91f;
+  --color-success-fg: #86e1b9;
+  --color-btn-text: #c8c8c8;
+  --color-btn-bg: #131a17;
+  --color-btn-border: #232c28;
+  --color-btn-hover-bg: #1a221f;
+  --color-btn-hover-border: #8c8c8c;
+  --color-btn-active-bg: #1a221f;
+  --color-btn-selected-bg: #1a221f;
+  --color-btn-primary-text: #0b100e;
+  --color-btn-primary-bg: #86e1b9;
+  --color-btn-primary-border: transparent;
+  --color-btn-primary-hover-bg: #ffffff;
+  --color-btn-primary-hover-border: transparent;
+  --color-btn-primary-selected-bg: #86e1b9;
+  --color-btn-primary-disabled-text: #0b100e99;
+  --color-btn-primary-disabled-bg: #86e1b966;
+  --color-btn-primary-disabled-border: transparent;
+  --color-action-list-item-default-hover-bg: #86e1b914;
+  --color-segmented-control-bg: #131a17;
+  --color-segmented-control-button-selected-border: #232c28;
+  --color-scale-gray-7: #1a221f;
+  --color-scale-blue-8: #86e1b933;
+  --color-social-reaction-bg-hover: #1a221f;
+  --color-social-reaction-bg-reacted-hover: #86e1b933;
+  --color-prettylights-syntax-comment: #808080;
+  --color-prettylights-syntax-keyword: #a0a0a0;
+  --color-prettylights-syntax-string: #a5c8f0;
+
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+main code,
+main pre,
+main textarea.gsc-comment-box-textarea {
+  font-family: "Geist Mono", ui-monospace, monospace;
+}
+
+main .gsc-comment-box-textarea {
+  font-family: "Geist", system-ui, sans-serif;
+}
+
+main .gsc-pagination-button {
+  background-color: var(--color-btn-bg);
+}
+
+main .pagination-loader-container {
+  background-image: none;
+}
+
+/* Quieter headings: small grey labels on the left, like the rest of the site. */
+main .gsc-reactions-count,
+main .gsc-comments-count,
+main .gsc-comments-count-separator {
+  color: var(--color-fg-muted);
+  font-family: "Geist Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  font-weight: 400;
+  text-align: left;
+}
+
+main .gsc-reactions {
+  align-items: flex-start;
+}
+
+main .gsc-main {
+  gap: 1.5rem;
+}
+
+main .gsc-comment-box,
+main .gsc-comment-box-main,
+main .gsc-comment-box-tabs {
+  border-color: var(--color-border-default);
+}
+
+main .gsc-comment-box-textarea {
+  font-size: 0.92rem;
+}
+
+main .btn,
+main .gsc-comment-box-tabs button {
+  font-size: 0.85rem;
+}

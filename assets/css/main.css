@@ -719,6 +719,12 @@ pre {
   margin: 0 0 1rem 1.5rem;
 }
 
+.comments {
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--rule);
+}
+
 .social-links {
   margin-top: 2rem;
 }

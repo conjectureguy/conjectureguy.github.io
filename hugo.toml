@@ -10,6 +10,14 @@ capitalizeListTitles = false
 [params]
   description = 'Notes on math, programming, and systems.'
 
+  [params.giscus]
+    repo = 'conjectureguy/conjectureguy.github.io'
+    repoId = 'R_kgDOUa-Tug'
+    category = 'Announcements'
+    categoryId = 'DIC_kwDOUa-Tus4DNrt0'
+    # giscus only loads themes from https, so local previews use the live copy of static/giscus.css.
+    theme = 'https://conjectureguy.github.io/giscus.css'
+
   [params.analytics]
     google_analytics_id = 'G-L1RGLG0TL2'
 
